@@ -15,7 +15,8 @@ EXAMPLES = {"🕳️ Pothole on road": "Road has a big pothole", "🚰 Water lea
 CENTER = [12.5218, 76.8951]  # Mandya
 
 if not os.path.exists("model/classifier.joblib"):
-    st.error("Model not found. Run: python train.py"); st.stop()
+    import subprocess, sys; os.makedirs("model", exist_ok=True)
+    subprocess.run([sys.executable, "train.py"], check=True)
 model = st.cache_resource(joblib.load)("model/classifier.joblib")
 
 def classify(text):
