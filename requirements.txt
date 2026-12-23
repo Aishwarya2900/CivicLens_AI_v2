@@ -1,0 +1,7 @@
+streamlit>=1.36
+scikit-learn>=1.3
+pandas>=2.0
+joblib
+folium
+streamlit-folium
+streamlit-js-eval
